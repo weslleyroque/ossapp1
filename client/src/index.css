@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(0, 0%, 0%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(0, 0%, 0%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(0, 0%, 0%);
+  --primary: hsl(0, 84%, 45%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(0, 0%, 0%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 96%);
+  --muted-foreground: hsl(0, 0%, 45%);
+  --accent: hsl(0, 0%, 96%);
+  --accent-foreground: hsl(0, 0%, 0%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(0, 0%, 89%);
+  --input: hsl(0, 0%, 89%);
+  --ring: hsl(0, 84%, 45%);
+  --chart-1: hsl(0, 84%, 45%);
+  --chart-2: hsl(120, 60%, 50%);
+  --chart-3: hsl(60, 84%, 60%);
+  --chart-4: hsl(200, 84%, 60%);
+  --chart-5: hsl(280, 84%, 60%);
+  --sidebar: hsl(0, 0%, 100%);
+  --sidebar-foreground: hsl(0, 0%, 0%);
+  --sidebar-primary: hsl(0, 84%, 45%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(0, 0%, 96%);
+  --sidebar-accent-foreground: hsl(0, 0%, 0%);
+  --sidebar-border: hsl(0, 0%, 89%);
+  --sidebar-ring: hsl(0, 84%, 45%);
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.5rem;
+  --bjj-red: hsl(0, 84%, 45%);
+  --bjj-black: hsl(0, 0%, 0%);
+  --bjj-gray: hsl(220, 13%, 26%);
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 100%);
+  --card: hsl(0, 0%, 6%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --popover: hsl(0, 0%, 6%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --primary: hsl(0, 84%, 45%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(0, 0%, 100%);
+  --secondary-foreground: hsl(0, 0%, 0%);
+  --muted: hsl(0, 0%, 15%);
+  --muted-foreground: hsl(0, 0%, 65%);
+  --accent: hsl(0, 0%, 15%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(0, 0%, 20%);
+  --input: hsl(0, 0%, 20%);
+  --ring: hsl(0, 84%, 45%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Custom BJJ theme colors */
+.text-bjj-red {
+  color: var(--bjj-red);
+}
+
+.bg-bjj-red {
+  background-color: var(--bjj-red);
+}
+
+.border-bjj-red {
+  border-color: var(--bjj-red);
+}
+
+.hover\:bg-bjj-red:hover {
+  background-color: var(--bjj-red);
+}
+
+.focus\:ring-bjj-red:focus {
+  --tw-ring-color: var(--bjj-red);
+}
+
+.focus\:border-bjj-red:focus {
+  border-color: var(--bjj-red);
+}
+
+.text-bjj-black {
+  color: var(--bjj-black);
+}
+
+.bg-bjj-black {
+  background-color: var(--bjj-black);
+}
+
+.text-bjj-gray {
+  color: var(--bjj-gray);
+}
+
+.bg-bjj-gray {
+  background-color: var(--bjj-gray);
+}
+
+/* Belt icon styles */
+.belt-icon::after {
+  content: "🥋";
+  font-size: 1.2em;
+  margin-left: 0.25rem;
+}
+
+/* Hero section overlay */
+.hero-overlay {
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4));
+}
+
+/* Calendar styles */
+.calendar-day {
+  @apply p-2 text-center cursor-pointer hover:bg-bjj-red hover:text-white rounded transition-colors;
+}
+
+.calendar-day.selected {
+  @apply bg-bjj-red text-white;
+}
+
+/* Message bubbles */
+.message-bubble-instructor {
+  @apply bg-gray-100 p-3 rounded-lg max-w-xs;
+}
+
+.message-bubble-student {
+  @apply bg-bjj-red text-white p-3 rounded-lg max-w-xs ml-auto;
+}
+
+/* Active navigation */
+.active-nav {
+  @apply border-b-2 border-bjj-red text-bjj-red;
+}
+
+/* Card hover effects */
+.card-hover {
+  @apply hover:shadow-xl transition-shadow duration-300;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply bg-bjj-red text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors;
+}
+
+.btn-secondary {
+  @apply border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-black transition-colors;
+}
+
+.btn-outline {
+  @apply border border-bjj-red text-bjj-red px-6 py-3 rounded-lg font-semibold hover:bg-bjj-red hover:text-white transition-colors;
+}

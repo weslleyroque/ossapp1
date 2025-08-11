@@ -1,0 +1,95 @@
+Build a full-stack clickable prototype of an app called OSS! — a martial arts instructor booking platform focused on Brazilian Jiu-Jitsu but open to all martial arts.
+
+Purpose of this prototype:
+
+Quickly demonstrate how a user can search for instructors, view profiles, see availability, book lessons, chat, and browse events.
+
+Use mock data for instructors, events, and sponsorships so everything is immediately testable without a real database or payments.
+
+Keep the code modular so real APIs and databases can be connected later.
+
+Core Prototype Features:
+
+Landing Page –
+
+Header with logo "OSS!" (replace the exclamation mark with a BJJ black belt icon)
+
+Search bar to find instructors by martial art style, location, and price range.
+
+Featured instructors (mock data).
+
+Buttons: “Book a Lesson” and “Become an Instructor”.
+
+Instructor Profile Page –
+
+Profile picture, name, belt rank, style, years of experience.
+
+Lesson offerings (private, group, online).
+
+Pricing: single lesson + bundle discounts (5 or 10 lessons).
+
+Availability calendar (mock schedule).
+
+"Book Now" button that takes user to booking confirmation page.
+
+Booking Flow –
+
+Select lesson type, date, and time.
+
+Display total cost (with discount applied if a bundle is chosen).
+
+Confirm booking (store in mock user dashboard).
+
+Internal Chat (Mock) –
+
+Simple messaging UI with sample messages between student and instructor.
+
+Events Page –
+
+List upcoming martial arts events, seminars, and competitions (mock data).
+
+Ticket purchase buttons (mock, no payment integration yet).
+
+Sponsorship Page –
+
+Display martial arts equipment and store promotions (mock affiliate links).
+
+User Dashboard –
+
+Students: see upcoming lessons and chat messages.
+
+Instructors: see bookings and manage mock availability.
+
+Technical Stack:
+
+Frontend: React (Vite or CRA).
+
+Backend: Node.js (Express).
+
+State Management: React Context API for now.
+
+Data: Mock JSON files for instructors, events, and messages.
+
+Styling: Tailwind CSS (clean, mobile-first design).
+
+Calendar: FullCalendar with mock data.
+
+Icons: Heroicons or FontAwesome for martial arts symbols.
+
+Chat: Mock chat box with state-based message storage.
+
+Design Notes:
+
+Color scheme: black, white, and red (BJJ theme).
+
+Responsive layout for mobile and desktop.
+
+Use card-based design for instructor and event listings.
+
+Deliverable:
+
+A single Replit project containing the frontend and backend (can be monorepo).
+
+Working clickable prototype with mock data so I can immediately navigate between landing, search, profile, booking, chat, events, sponsorship, and dashboard.
+
+All pages linked so I can test the entire user journey without backend integrations yet.
