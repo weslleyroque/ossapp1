@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="OSS!">
+    <title>OSS! - Mobile Martial Arts Booking</title>
+    <meta name="description" content="Find and book lessons with verified martial arts instructors. Specializing in Brazilian Jiu-Jitsu, MMA, and other martial arts disciplines.">
+    
+    <!-- Open Graph tags for social media sharing -->
+    <meta property="og:title" content="OSS! - Martial Arts Instructor Booking Platform">
+    <meta property="og:description" content="Connect with verified martial arts instructors and book personalized lessons">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://oss-martial-arts.com">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Mobile-Optimized Critical CSS -->
+    <style>
+        :root {
+            --bjj-red: #dc2626;
+            --bjj-black: #1f2937;
+            --bjj-gray: #6b7280;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        
+        /* Prevent horizontal scrolling */
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        
+        .bjj-red { color: var(--bjj-red); }
+        .bg-bjj-red { background-color: var(--bjj-red); }
+        .bjj-black { color: var(--bjj-black); }
+        .bg-bjj-black { background-color: var(--bjj-black); }
+        
+        .card-hover {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1f2937 0%, #dc2626 100%);
+        }
+        
+        .belt-colors {
+            --white-belt: #ffffff;
+            --blue-belt: #1e40af;
+            --purple-belt: #7c3aed;
+            --brown-belt: #92400e;
+            --black-belt: #1f2937;
+            --coral-belt: #dc2626;
+        }
+        
+        .hidden { display: none !important; }
+        .block { display: block !important; }
+        
+        /* Loading animation */
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        
+        /* MOBILE OVERRIDE - Complete reset */
+        @media (max-width: 600px) {
+            /* Kill all positioning and z-index */
+            * {
+                position: static !important;
+                z-index: auto !important;
+                float: none !important;
+            }
+            
+            /* Only essential elements can have positioning */
+            #loading-screen,
+            .fixed {
+                position: fixed !important;
+            }
+            
+            nav {
+                position: relative !important;
+                z-index: 100 !important;
+            }
+            
+            /* Force block layout */
+            .max-w-7xl,
+            .mx-auto,
+            .container {
+                display: block !important;
+                width: 100% !important;
+                padding: 1rem !important;
+                margin: 0 !important;
+                box-sizing: border-box !important;
+            }
+            
+            /* All content flows naturally */
+            .instructor-page-container > * {
+                display: block !important;
+                width: 100% !important;
+                margin-bottom: 1.5rem !important;
+                box-sizing: border-box !important;
+            }
+        }
+    </style>
+    
+    <!-- Tailwind CSS Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bjj-red': '#dc2626',
+                        'bjj-black': '#1f2937',
+                        'bjj-gray': '#6b7280',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Loading screen -->
+    <div id="loading-screen" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="text-center">
+            <div class="animate-pulse text-6xl font-bold bjj-red mb-4">OSS!</div>
+            <div class="animate-pulse text-gray-600">Loading martial arts platform...</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold bjj-red cursor-pointer" onclick="showPage('home')">OSS!</div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" onclick="showPage('home')" class="nav-link text-gray-900 hover:text-bjj-red px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#" onclick="showPage('instructors')" class="nav-link text-gray-900 hover:text-bjj-red px-3 py-2 rounded-md text-sm font-medium">Instructors</a>
+                        <a href="#" onclick="showPage('events')" class="nav-link text-gray-900 hover:text-bjj-red px-3 py-2 rounded-md text-sm font-medium">Events</a>
+                        <a href="#" onclick="showPage('gear')" class="nav-link text-gray-900 hover:text-bjj-red px-3 py-2 rounded-md text-sm font-medium">Gear</a>
+                        <a href="#" onclick="showPage('dashboard')" class="nav-link text-gray-900 hover:text-bjj-red px-3 py-2 rounded-md text-sm font-medium">Dashboard</a>
+                    </div>
+                </div>
+                
+                <!-- Country Selector -->
+                <div class="flex items-center space-x-4">
+                    <select id="country-selector" class="text-sm border rounded-md px-2 py-1" onchange="changeCountry()">
+                        <option value="US">🇺🇸 United States</option>
+                        <option value="CA">🇨🇦 Canada</option>
+                        <option value="GB">🇬🇧 United Kingdom</option>
+                        <option value="AU">🇦🇺 Australia</option>
+                        <option value="BR">🇧🇷 Brazil</option>
+                        <option value="JP">🇯🇵 Japan</option>
+                        <option value="DE">🇩🇪 Germany</option>
+                        <option value="FR">🇫🇷 France</option>
+                        <option value="ES">🇪🇸 Spain</option>
+                        <option value="IT">🇮🇹 Italy</option>
+                        <option value="NL">🇳🇱 Netherlands</option>
+                        <option value="SE">🇸🇪 Sweden</option>
+                        <option value="NO">🇳🇴 Norway</option>
+                    </select>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-900 hover:text-bjj-red">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
+                <a href="#" onclick="showPage('home')" class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-bjj-red">Home</a>
+                <a href="#" onclick="showPage('instructors')" class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-bjj-red">Instructors</a>
+                <a href="#" onclick="showPage('events')" class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-bjj-red">Events</a>
+                <a href="#" onclick="showPage('gear')" class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-bjj-red">Gear</a>
+                <a href="#" onclick="showPage('dashboard')" class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-bjj-red">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="main-content">
+        <!-- Pages will be loaded here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-bjj-black text-white mt-16">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">OSS!</h3>
+                    <p class="text-gray-300">Connecting martial artists worldwide with verified instructors and quality training opportunities.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">For Students</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Find Instructors</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Browse Events</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Shop Gear</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">For Instructors</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Become Verified</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Manage Bookings</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Create Events</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Safety Guidelines</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center">
+                <p class="text-gray-300">&copy; 2024 OSS! All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/pages.js"></script>
+</body>
+</html>
